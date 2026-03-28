@@ -1,0 +1,1822 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>UK Elite International School</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        fontFamily: {
+          display: ['"Playfair Display"', 'serif'],
+          body: ['"DM Sans"', 'sans-serif'],
+        },
+        colors: {
+          navy: {
+            900: '#04101f',
+            800: '#071828',
+            700: '#0c2340',
+            600: '#103060',
+            500: '#164580',
+          },
+          gold: {
+            500: '#c9922a',
+            400: '#e0ad4a',
+            300: '#f0cc80',
+            200: '#f8e8b8',
+          },
+        },
+        animation: {
+          'gridDrift': 'gridDrift 25s linear infinite',
+          'orbFloat': 'orbFloat 12s ease-in-out infinite',
+          'pulse-dot': 'pulseDot 2s ease infinite',
+          'heroFadeUp': 'heroFadeUp 0.9s ease forwards',
+          'scrollDown': 'scrollDown 2s ease infinite',
+        },
+        keyframes: {
+          gridDrift: {
+            '0%': { backgroundPosition: '0 0' },
+            '100%': { backgroundPosition: '72px 72px' },
+          },
+          orbFloat: {
+            '0%, 100%': { transform: 'translateY(0) scale(1)' },
+            '50%': { transform: 'translateY(-30px) scale(1.04)' },
+          },
+          pulseDot: {
+            '0%, 100%': { opacity: '1', transform: 'scale(1)' },
+            '50%': { opacity: '0.5', transform: 'scale(0.7)' },
+          },
+          heroFadeUp: {
+            from: { opacity: '0', transform: 'translateY(28px)' },
+            to: { opacity: '1', transform: 'translateY(0)' },
+          },
+          scrollDown: {
+            '0%': { transform: 'translateY(0)', opacity: '1' },
+            '100%': { transform: 'translateY(14px)', opacity: '0' },
+          },
+        },
+        backdropBlur: {
+          '20': '20px',
+        },
+        clipPath: {
+          hexagon: 'polygon(50% 0%,93% 25%,93% 75%,50% 100%,7% 75%,7% 25%)',
+        },
+        aspectRatio: {
+          '4/5': '4 / 5',
+        },
+      },
+    },
+  }
+</script>
+<style>
+  /* Custom properties not easily handled by Tailwind config */
+  :root {
+    --gold-500: #c9922a;
+    --gold-400: #e0ad4a;
+    --gold-300: #f0cc80;
+    --navy-900: #04101f;
+    --navy-800: #071828;
+    --navy-700: #0c2340;
+    --navy-600: #103060;
+    --shadow-gold: 0 0 40px rgba(201,146,42,0.2);
+    --transition: all 0.35s cubic-bezier(0.4,0,0.2,1);
+    --font-display: 'Playfair Display', serif;
+    --font-body: 'DM Sans', sans-serif;
+    --radius-sm: 6px; --radius-md: 12px; --radius-lg: 20px;
+  }
+
+  /* THEMES */
+  [data-theme="dark"] {
+    --bg-page: #04101f;
+    --bg-card: rgba(7,24,40,0.85);
+    --bg-card-solid: #071828;
+    --bg-section-alt: #071828;
+    --text-primary: #f0f4f8;
+    --text-secondary: rgba(200,218,240,0.65);
+    --text-muted: rgba(150,180,210,0.45);
+    --border-color: rgba(201,146,42,0.18);
+    --border-subtle: rgba(255,255,255,0.07);
+    --nav-glass: rgba(4,16,31,0.82);
+  }
+  [data-theme="light"] {
+    --bg-page: #f0f4f8;
+    --bg-card: rgba(255,255,255,0.9);
+    --bg-card-solid: #ffffff;
+    --bg-section-alt: #e4ecf4;
+    --text-primary: #04101f;
+    --text-secondary: #2a4060;
+    --text-muted: #6a88a8;
+    --border-color: rgba(201,146,42,0.3);
+    --border-subtle: rgba(0,0,0,0.08);
+    --nav-glass: rgba(240,244,248,0.88);
+  }
+
+  /* BASE */
+  *, *::before, *::after { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: var(--font-body);
+    background: var(--bg-page);
+    color: var(--text-primary);
+    overflow-x: hidden;
+    transition: background 0.4s, color 0.4s;
+    line-height: 1.6;
+  }
+  img { max-width: 100%; display: block; }
+  a { text-decoration: none; color: inherit; }
+  button { font-family: var(--font-body); cursor: pointer; border: none; outline: none; background: none; }
+
+  /* Scrollbar */
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: #04101f; }
+  ::-webkit-scrollbar-thumb { background: #c9922a; border-radius: 3px; }
+
+  /* SECTION LABEL */
+  .section-label {
+    display: inline-flex; align-items: center; gap: 10px;
+    font-size: 11px; font-weight: 600; letter-spacing: 0.25em;
+    text-transform: uppercase; color: var(--gold-400); margin-bottom: 20px;
+  }
+  .section-label::before {
+    content: ''; width: 28px; height: 2px;
+    background: linear-gradient(90deg, var(--gold-500), var(--gold-300));
+    display: block;
+  }
+
+  /* SECTION TITLE / SUBTITLE */
+  .section-title {
+    font-family: var(--font-display);
+    font-size: clamp(34px, 4.5vw, 56px);
+    font-weight: 700; line-height: 1.1;
+    color: var(--text-primary); margin-bottom: 20px;
+  }
+  .section-title em { font-style: italic; color: var(--gold-400); }
+  .section-subtitle {
+    font-size: 16px; font-weight: 300; line-height: 1.8;
+    color: var(--text-secondary); max-width: 560px;
+  }
+
+  /* NAVBAR */
+  #navbar {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+    padding: 0 32px; height: 76px;
+    display: flex; align-items: center; justify-content: space-between;
+    background: var(--nav-glass);
+    backdrop-filter: blur(20px) saturate(180%);
+    -webkit-backdrop-filter: blur(20px) saturate(180%);
+    border-bottom: 1px solid var(--border-subtle);
+    transition: var(--transition);
+  }
+  #navbar.scrolled { box-shadow: 0 8px 40px rgba(0,0,0,0.35); height: 64px; }
+  .nav-brand { display: flex; align-items: center; gap: 12px; flex-shrink: 0; }
+  .nav-crest {
+    width: 42px; height: 42px; flex-shrink: 0;
+    background: linear-gradient(145deg, var(--gold-500), var(--gold-300));
+    clip-path: polygon(50% 0%,93% 25%,93% 75%,50% 100%,7% 75%,7% 25%);
+    display: flex; align-items: center; justify-content: center;
+    font-family: var(--font-display); font-size: 17px; font-weight: 700;
+    color: var(--navy-900);
+  }
+  .nav-brand-name {
+    font-family: var(--font-display); font-size: 15px; font-weight: 600;
+    line-height: 1.2; color: var(--text-primary); letter-spacing: 0.01em;
+  }
+  .nav-brand-sub {
+    font-size: 9px; font-weight: 500; letter-spacing: 0.2em;
+    text-transform: uppercase; color: var(--gold-400);
+  }
+  .nav-link {
+    font-size: 13px; font-weight: 500; letter-spacing: 0.04em;
+    color: var(--text-secondary); padding: 8px 14px; border-radius: 6px;
+    transition: var(--transition); position: relative;
+  }
+  .nav-link:hover, .nav-link.active { color: var(--text-primary); background: rgba(201,146,42,0.1); }
+  .nav-link::after {
+    content: ''; position: absolute; bottom: 4px; left: 14px; right: 14px;
+    height: 1.5px; background: var(--gold-400);
+    transform: scaleX(0); transition: transform 0.3s; transform-origin: center;
+  }
+  .nav-link:hover::after { transform: scaleX(0.6); }
+  .theme-btn {
+    width: 38px; height: 38px; border-radius: 50%;
+    background: var(--border-subtle); border: 1px solid var(--border-color);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 16px; transition: var(--transition); color: var(--text-secondary);
+  }
+  .theme-btn:hover { background: var(--border-color); color: var(--gold-400); }
+  .rtl-btn {
+    height: 38px; padding: 0 12px; border-radius: 6px;
+    background: transparent; border: 1px solid var(--border-color);
+    font-size: 10px; font-weight: 600; letter-spacing: 0.12em;
+    text-transform: uppercase; color: var(--text-muted); transition: var(--transition);
+  }
+  .rtl-btn:hover { color: var(--gold-400); border-color: var(--gold-400); }
+  .nav-apply {
+    height: 38px; padding: 0 22px; border-radius: 6px;
+    background: linear-gradient(135deg, var(--gold-500), var(--gold-400));
+    font-size: 12px; font-weight: 600; letter-spacing: 0.1em;
+    text-transform: uppercase; color: var(--navy-900);
+    transition: var(--transition); box-shadow: 0 4px 20px rgba(201,146,42,0.3);
+    display: inline-flex; align-items: center;
+  }
+  .nav-apply:hover { transform: translateY(-2px); box-shadow: 0 8px 30px rgba(201,146,42,0.5); }
+
+  /* HAMBURGER */
+  .hamburger {
+    display: none; flex-direction: column; justify-content: center;
+    align-items: center; gap: 5px; width: 38px; height: 38px;
+    background: transparent; cursor: pointer;
+  }
+  .hamburger span {
+    display: block; width: 22px; height: 2px;
+    background: var(--text-primary); border-radius: 2px;
+    transition: var(--transition);
+  }
+  .hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+  .hamburger.open span:nth-child(2) { opacity: 0; }
+  .hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+  .mobile-menu {
+    display: none; position: fixed; top: 76px; left: 0; right: 0;
+    background: var(--nav-glass); backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--border-subtle); z-index: 999;
+    padding: 20px 32px 28px; flex-direction: column; gap: 4px;
+  }
+  .mobile-menu.open { display: flex; }
+  .mobile-menu a {
+    font-size: 15px; font-weight: 500; color: var(--text-secondary);
+    padding: 12px 0; border-bottom: 1px solid var(--border-subtle); transition: color 0.2s;
+  }
+  .mobile-menu a:hover { color: var(--gold-400); }
+  .mob-actions {
+    display: flex; align-items: center; gap: 12px;
+    padding-top: 16px; margin-top: 4px;
+  }
+  .mob-rtl-btn {
+    flex: 1; height: 42px; border-radius: 6px;
+    background: transparent; border: 1px solid var(--border-color);
+    font-size: 11px; font-weight: 600; letter-spacing: 0.12em;
+    text-transform: uppercase; color: var(--text-muted);
+    transition: var(--transition); cursor: pointer; font-family: var(--font-body);
+  }
+  .mob-rtl-btn:hover { color: var(--gold-400); border-color: var(--gold-400); }
+  .mob-apply {
+    flex: 2; height: 42px; border-radius: 6px;
+    background: linear-gradient(135deg, var(--gold-500), var(--gold-400));
+    font-size: 12px; font-weight: 600; letter-spacing: 0.08em;
+    text-transform: uppercase; color: var(--navy-900) !important;
+    display: flex; align-items: center; justify-content: center;
+    border-bottom: none !important; padding: 0 !important;
+    box-shadow: 0 4px 20px rgba(201,146,42,0.3);
+  }
+  .mob-apply:hover { color: var(--navy-900) !important; }
+
+  /* Navbar responsive */
+  @media (max-width: 900px) {
+    #navbar { padding: 0 20px; }
+    .nav-links-desktop { display: none !important; }
+    .hamburger { display: flex; }
+    .nav-apply { display: none; }
+    .rtl-btn { display: none; }
+  }
+  @media (max-width: 479px) {
+    #navbar { padding: 0 16px; }
+    .nav-brand-name { font-size: 13px; }
+    .nav-brand-sub { display: none; }
+  }
+
+  /* HERO */
+  .hero-grid {
+    position: absolute; inset: 0; z-index: 0; opacity: 0.035;
+    background-image:
+      linear-gradient(rgba(201,146,42,1) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(201,146,42,1) 1px, transparent 1px);
+    background-size: 72px 72px;
+    animation: gridDrift 25s linear infinite;
+  }
+  @keyframes gridDrift {
+    0% { background-position: 0 0; }
+    100% { background-position: 72px 72px; }
+  }
+  .hero-orb { position: absolute; border-radius: 50%; pointer-events: none; animation: orbFloat 12s ease-in-out infinite; }
+  @keyframes orbFloat {
+    0%, 100% { transform: translateY(0) scale(1); }
+    50% { transform: translateY(-30px) scale(1.04); }
+  }
+  .hero-ring { position: absolute; right: 6%; top: 50%; transform: translateY(-50%); width: 480px; height: 480px; pointer-events: none; }
+  .hero-eyebrow-pill {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 6px 16px; border-radius: 100px;
+    border: 1px solid rgba(201,146,42,0.35);
+    background: rgba(201,146,42,0.08);
+    font-size: 11px; font-weight: 600; letter-spacing: 0.2em;
+    text-transform: uppercase; color: var(--gold-300);
+  }
+  .pulse-dot {
+    width: 6px; height: 6px; border-radius: 50%;
+    background: var(--gold-400); animation: pulseDot 2s ease infinite;
+  }
+  @keyframes pulseDot {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.5; transform: scale(0.7); }
+  }
+  .hero-title {
+    font-family: var(--font-display);
+    font-size: clamp(46px, 7vw, 88px);
+    font-weight: 700; line-height: 1.04;
+    color: #ffffff; margin-bottom: 28px; max-width: 760px;
+    opacity: 0; animation: heroFadeUp 0.9s 0.4s ease forwards;
+  }
+  .hero-title em { font-style: italic; color: var(--gold-400); text-shadow: 0 0 60px rgba(201,146,42,0.4); }
+  .outline-text { -webkit-text-stroke: 1.5px rgba(201,146,42,0.6); color: transparent; }
+  @keyframes heroFadeUp {
+    from { opacity: 0; transform: translateY(28px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .btn-primary {
+    display: inline-flex; align-items: center; gap: 10px;
+    padding: 16px 36px; border-radius: 6px;
+    background: linear-gradient(135deg, var(--gold-500), var(--gold-400));
+    color: var(--navy-900); font-size: 13px; font-weight: 600;
+    letter-spacing: 0.08em; text-transform: uppercase;
+    transition: var(--transition); box-shadow: 0 6px 30px rgba(201,146,42,0.35);
+  }
+  .btn-primary:hover { transform: translateY(-3px); box-shadow: 0 12px 40px rgba(201,146,42,0.55); }
+  .btn-primary .arrow { transition: transform 0.3s; }
+  .btn-primary:hover .arrow { transform: translateX(4px); }
+  .btn-secondary {
+    display: inline-flex; align-items: center; gap: 10px;
+    padding: 15px 32px; border-radius: 6px; background: transparent;
+    border: 1px solid rgba(200,218,240,0.25);
+    color: rgba(200,218,240,0.8); font-size: 13px; font-weight: 500;
+    letter-spacing: 0.06em; transition: var(--transition);
+  }
+  .btn-secondary:hover { border-color: var(--gold-400); color: var(--gold-400); background: rgba(201,146,42,0.06); }
+  .scroll-mouse {
+    width: 22px; height: 36px; border-radius: 11px;
+    border: 1.5px solid rgba(201,146,42,0.35);
+    display: flex; justify-content: center; padding-top: 6px;
+  }
+  .scroll-dot {
+    width: 4px; height: 8px; border-radius: 2px;
+    background: var(--gold-400); animation: scrollDown 2s ease infinite;
+  }
+  @keyframes scrollDown {
+    0% { transform: translateY(0); opacity: 1; }
+    100% { transform: translateY(14px); opacity: 0; }
+  }
+
+  /* ABOUT */
+  .about-main-card {
+    background: var(--bg-card); border: 1px solid var(--border-color);
+    border-radius: 20px; overflow: hidden; aspect-ratio: 4/5;
+    display: flex; flex-direction: column; justify-content: flex-end;
+    position: relative; box-shadow: var(--shadow-gold);
+  }
+  .about-main-card-bg {
+    position: absolute; inset: 0;
+    background: linear-gradient(160deg, var(--navy-700) 0%, var(--navy-800) 50%, #04101f 100%);
+  }
+  .about-art { position: absolute; inset: 0; overflow: hidden; }
+  .about-art::before {
+    content: ''; position: absolute;
+    top: 30%; left: 50%; transform: translate(-50%,-50%);
+    width: 220px; height: 220px;
+    border: 1px solid rgba(201,146,42,0.12); border-radius: 50%;
+  }
+  .about-art::after {
+    content: ''; position: absolute;
+    top: 30%; left: 50%; transform: translate(-50%,-50%);
+    width: 140px; height: 140px;
+    border: 1px solid rgba(201,146,42,0.18); border-radius: 50%;
+  }
+  .about-art-icon {
+    position: absolute; top: 25%; left: 50%;
+    transform: translate(-50%,-50%); font-size: 64px; opacity: 0.2;
+  }
+  .about-card-footer {
+    position: relative; z-index: 2; padding: 32px;
+    background: linear-gradient(to top, rgba(4,16,31,0.98) 0%, transparent 100%);
+  }
+  .about-card-footer h3 {
+    font-family: var(--font-display); font-size: 22px; font-weight: 600;
+    color: #fff; margin-bottom: 6px;
+  }
+  .about-card-footer p { font-size: 12px; color: rgba(200,218,240,0.45); letter-spacing: 0.1em; text-transform: uppercase; }
+  .about-badge {
+    position: absolute; top: 28px; right: -20px;
+    background: linear-gradient(135deg, var(--gold-500), var(--gold-400));
+    border-radius: 12px; padding: 20px 24px;
+    text-align: center; box-shadow: 0 12px 40px rgba(201,146,42,0.4); z-index: 3;
+  }
+  .about-badge strong {
+    display: block; font-family: var(--font-display);
+    font-size: 36px; font-weight: 700; color: var(--navy-900); line-height: 1;
+  }
+  .about-badge span {
+    font-size: 10px; font-weight: 600; letter-spacing: 0.12em;
+    text-transform: uppercase; color: rgba(4,16,31,0.6); margin-top: 4px; display: block;
+  }
+  .about-feature {
+    display: flex; align-items: flex-start; gap: 16px;
+    padding: 20px 22px; border-radius: 12px;
+    background: var(--bg-card); border: 1px solid var(--border-subtle);
+    transition: var(--transition);
+  }
+  .about-feature:hover {
+    border-color: var(--border-color);
+    transform: translateX(6px);
+    box-shadow: 0 4px 24px rgba(0,0,0,0.15);
+  }
+  .about-feature-icon {
+    width: 42px; height: 42px; flex-shrink: 0;
+    border-radius: 6px; font-size: 20px;
+    background: rgba(201,146,42,0.12);
+    display: flex; align-items: center; justify-content: center;
+  }
+  .about-feature-body h4 { font-size: 14px; font-weight: 600; color: var(--text-primary); margin-bottom: 4px; }
+  .about-feature-body p { font-size: 13px; color: var(--text-secondary); }
+
+  /* WHY CARDS */
+  .why-card {
+    background: var(--bg-card); border: 1px solid var(--border-subtle);
+    border-radius: 20px; padding: 40px 32px;
+    transition: var(--transition); position: relative; overflow: hidden; cursor: default;
+  }
+  .why-card::before {
+    content: ''; position: absolute; inset: 0; border-radius: 20px;
+    background: linear-gradient(135deg, rgba(201,146,42,0.06) 0%, transparent 60%);
+    opacity: 0; transition: opacity 0.4s;
+  }
+  .why-card:hover { border-color: var(--border-color); transform: translateY(-8px); box-shadow: 0 20px 60px rgba(0,0,0,0.2), var(--shadow-gold); }
+  .why-card:hover::before { opacity: 1; }
+  .why-card-num {
+    font-family: var(--font-display); font-size: 64px; font-weight: 700;
+    line-height: 1; color: rgba(201,146,42,0.08);
+    position: absolute; top: 16px; right: 24px; transition: color 0.4s;
+  }
+  .why-card:hover .why-card-num { color: rgba(201,146,42,0.14); }
+  .why-card-icon {
+    width: 56px; height: 56px; border-radius: 12px;
+    background: linear-gradient(135deg, rgba(201,146,42,0.15), rgba(201,146,42,0.05));
+    border: 1px solid rgba(201,146,42,0.2);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 24px; margin-bottom: 24px; transition: var(--transition);
+  }
+  .why-card:hover .why-card-icon { background: linear-gradient(135deg, rgba(201,146,42,0.25), rgba(201,146,42,0.1)); transform: scale(1.08); }
+  .why-card h3 { font-family: var(--font-display); font-size: 20px; font-weight: 600; color: var(--text-primary); margin-bottom: 12px; }
+  .why-card p { font-size: 13.5px; color: var(--text-secondary); line-height: 1.75; }
+
+  /* COURSES */
+  .course-card {
+    background: var(--bg-card); border: 1px solid var(--border-subtle);
+    border-radius: 20px; overflow: hidden;
+    transition: var(--transition); display: flex; flex-direction: column;
+  }
+  .course-card:hover { border-color: var(--border-color); transform: translateY(-6px); box-shadow: 0 16px 48px rgba(0,0,0,0.2); }
+  .course-card-top {
+    height: 160px; position: relative; overflow: hidden;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .course-bg-pattern { position: absolute; inset: 0; opacity: 0.8; }
+  .course-bg-1 { background: linear-gradient(135deg, #0c2340, #164580); }
+  .course-bg-2 { background: linear-gradient(135deg, #1a1a3e, #2d2d6e); }
+  .course-bg-3 { background: linear-gradient(135deg, #0a2e1a, #1a5c30); }
+  .course-bg-4 { background: linear-gradient(135deg, #2e1a0a, #5c3a1a); }
+  .course-emoji { font-size: 44px; position: relative; z-index: 1; filter: drop-shadow(0 4px 12px rgba(0,0,0,0.4)); }
+  .course-age-tag {
+    position: absolute; top: 14px; left: 14px; z-index: 2;
+    font-size: 9px; font-weight: 600; letter-spacing: 0.15em;
+    text-transform: uppercase; color: var(--gold-300);
+    background: rgba(4,16,31,0.7); padding: 4px 10px;
+    border-radius: 100px; border: 1px solid rgba(201,146,42,0.3);
+    backdrop-filter: blur(8px);
+  }
+  .course-card-body { padding: 24px 24px 28px; flex: 1; display: flex; flex-direction: column; }
+  .course-card-body h3 { font-family: var(--font-display); font-size: 19px; font-weight: 600; color: var(--text-primary); margin-bottom: 10px; }
+  .course-card-body p { font-size: 12.5px; color: var(--text-secondary); line-height: 1.75; flex: 1; margin-bottom: 20px; }
+  .course-link { display: inline-flex; align-items: center; gap: 6px; font-size: 11px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--gold-400); transition: gap 0.3s; }
+  .card-arrow { transition: transform 0.3s; }
+  .course-card:hover .card-arrow { transform: translateX(4px); }
+
+  /* STATS */
+  #stats {
+    background: linear-gradient(135deg, var(--navy-800) 0%, var(--navy-900) 100%);
+    padding: 90px 0; position: relative; overflow: hidden;
+  }
+  #stats::before {
+    content: ''; position: absolute; inset: 0;
+    background-image:
+      linear-gradient(rgba(201,146,42,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(201,146,42,0.04) 1px, transparent 1px);
+    background-size: 60px 60px;
+  }
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+  }
+  .stat-item {
+    text-align: center; padding: 40px 20px;
+    border-right: 1px solid var(--border-subtle); position: relative;
+  }
+  .stat-item:last-child { border-right: none; }
+  .stat-item::before {
+    content: ''; position: absolute; bottom: 0; left: 50%;
+    transform: translateX(-50%); width: 0; height: 2px;
+    background: var(--gold-400); transition: width 0.6s ease;
+  }
+  .stat-item.in-view::before { width: 40%; }
+  .stat-number {
+    font-size: 56px; font-weight: 700;
+    line-height: 1; color: var(--gold-400); display: block;
+    text-shadow: 0 0 40px rgba(201,146,42,0.3);
+  }
+  .stat-desc {
+    font-size: 12px; font-weight: 500; letter-spacing: 0.15em;
+    text-transform: uppercase; color: rgba(200,218,240,0.45); margin-top: 10px;
+  }
+  /* Stats responsive */
+  @media (max-width: 767px) {
+    .stats-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+    .stat-item {
+      padding: 32px 16px;
+      border-right: 1px solid var(--border-subtle);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+    /* Remove right border on every 2nd item */
+    .stat-item:nth-child(2n) { border-right: none; }
+    /* Remove bottom border from last row */
+    .stat-item:nth-last-child(-n+2):nth-child(2n+1),
+    .stat-item:nth-last-child(-n+2):nth-child(2n+1) ~ .stat-item { border-bottom: none; }
+    .stat-number { font-size: 40px; }
+  }
+  @media (max-width: 479px) {
+    .stat-number { font-size: 36px; }
+    .stat-item { padding: 28px 12px; }
+  }
+
+  /* ── TESTIMONIALS (FULLY REBUILT & BUG-FREE) ── */
+  #testimonials { background: var(--bg-section-alt); }
+  .testi-slider-wrap { position: relative; overflow: hidden; }
+  .testi-track {
+    display: flex; gap: 24px;
+    transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+    will-change: transform;
+  }
+  .testi-card {
+    background: var(--bg-card-solid);
+    border: 1px solid var(--border-subtle);
+    border-radius: 20px; padding: 40px;
+    flex-shrink: 0;
+    /* Width set dynamically by JS */
+    transition: border-color 0.35s, box-shadow 0.35s;
+    position: relative;
+    box-sizing: border-box;
+  }
+  .testi-card:hover { border-color: var(--border-color); box-shadow: 0 12px 40px rgba(0,0,0,0.15); }
+  .testi-quote-mark {
+    font-family: var(--font-display); font-size: 80px;
+    line-height: 0.6; color: var(--gold-400); opacity: 0.25; margin-bottom: 16px;
+  }
+  .testi-stars { display: flex; gap: 3px; margin-bottom: 18px; color: var(--gold-400); font-size: 13px; }
+  .testi-text {
+    font-family: var(--font-display); font-style: italic;
+    font-size: 16px; line-height: 1.7;
+    color: var(--text-primary); margin-bottom: 28px;
+  }
+  .testi-author { display: flex; align-items: center; gap: 14px; }
+  .testi-avatar {
+    width: 46px; height: 46px; border-radius: 50%; flex-shrink: 0;
+    background: linear-gradient(135deg, var(--navy-700), var(--navy-600));
+    border: 2px solid var(--border-color);
+    display: flex; align-items: center; justify-content: center;
+    font-family: var(--font-display); font-size: 18px;
+    color: var(--gold-400); font-weight: 600;
+  }
+  .testi-name { font-size: 14px; font-weight: 600; color: var(--text-primary); }
+  .testi-role { font-size: 11px; color: var(--text-muted); margin-top: 2px; }
+  .testi-btn {
+    width: 44px; height: 44px; border-radius: 50%;
+    background: var(--bg-card); border: 1px solid var(--border-color);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 16px; color: var(--text-secondary); transition: var(--transition);
+    cursor: pointer;
+  }
+  .testi-btn:hover { background: var(--gold-500); border-color: var(--gold-500); color: var(--navy-900); }
+  .testi-dot {
+    width: 6px; height: 6px; border-radius: 50%;
+    background: var(--border-color); transition: var(--transition); cursor: pointer;
+    border: none; padding: 0;
+  }
+  .testi-dot.active { width: 20px; border-radius: 3px; background: var(--gold-400); }
+
+  /* GALLERY */
+  .gallery-grid {
+    display: grid; grid-template-columns: repeat(4, 1fr);
+    grid-template-rows: repeat(2, 200px); gap: 12px;
+  }
+  .gallery-item {
+    border-radius: 12px; overflow: hidden; position: relative;
+    cursor: pointer; transition: var(--transition);
+  }
+  .gallery-item:hover { transform: scale(1.02); box-shadow: 0 8px 32px rgba(0,0,0,0.3); }
+  .gallery-item:hover .gallery-overlay { opacity: 1; }
+  .gallery-item-bg { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; font-size: 48px; }
+  .gb-1 { background: linear-gradient(135deg, #0c2340, #1a3a5c); grid-column: 1; grid-row: 1 / 3; }
+  .gb-2 { background: linear-gradient(135deg, #1a1a3e, #2d2d6e); }
+  .gb-3 { background: linear-gradient(135deg, #0a2e1a, #1a5c30); }
+  .gb-4 { background: linear-gradient(135deg, #2e0a1a, #5c1a30); grid-column: 4; grid-row: 1 / 3; }
+  .gb-5 { background: linear-gradient(135deg, #2e1a0a, #5c3a1a); }
+  .gb-6 { background: linear-gradient(135deg, #0c2e2e, #1a5c5c); }
+  .gallery-overlay {
+    position: absolute; inset: 0; opacity: 0; transition: opacity 0.3s;
+    background: rgba(201,146,42,0.2);
+    display: flex; align-items: center; justify-content: center; font-size: 28px;
+  }
+
+  /* ADMISSIONS */
+  #admissions {
+    background: linear-gradient(135deg, var(--navy-800) 0%, var(--navy-700) 50%, var(--navy-800) 100%);
+    position: relative; overflow: hidden;
+  }
+  #admissions::before {
+    content: ''; position: absolute; inset: 0;
+    background-image:
+      linear-gradient(rgba(201,146,42,0.05) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(201,146,42,0.05) 1px, transparent 1px);
+    background-size: 80px 80px;
+  }
+  .admissions-form {
+    display: flex; gap: 0; margin-top: 36px;
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(201,146,42,0.25);
+    border-radius: 6px; overflow: hidden; backdrop-filter: blur(10px);
+  }
+  .admissions-form input {
+    flex: 1; padding: 16px 20px; background: transparent;
+    border: none; font-size: 14px; color: #fff;
+    font-family: var(--font-body); outline: none;
+  }
+  .admissions-form input::placeholder { color: rgba(200,218,240,0.35); }
+  .admissions-form button {
+    padding: 0 32px; background: linear-gradient(135deg, var(--gold-500), var(--gold-400));
+    font-size: 12px; font-weight: 600; letter-spacing: 0.12em;
+    text-transform: uppercase; color: var(--navy-900); transition: var(--transition);
+    white-space: nowrap; border-left: 1px solid rgba(201,146,42,0.3); cursor: pointer;
+  }
+  .admissions-form button:hover { background: linear-gradient(135deg, var(--gold-400), var(--gold-300)); }
+  .adm-bullet { display: flex; align-items: center; gap: 8px; font-size: 12px; color: rgba(200,218,240,0.5); }
+  .adm-bullet::before {
+    content: '✓'; width: 18px; height: 18px; border-radius: 50%;
+    background: rgba(201,146,42,0.15); color: var(--gold-400);
+    font-size: 10px; font-weight: 700;
+    display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+  }
+
+  /* FOOTER */
+  footer { background: #040d18; padding: 80px 0 36px; border-top: 1px solid var(--border-subtle); }
+  .footer-about { font-size: 13px; font-weight: 300; line-height: 1.8; color: rgba(200,218,240,0.35); max-width: 260px; margin-bottom: 24px; }
+  .social-btn {
+    width: 36px; height: 36px; border-radius: 6px;
+    border: 1px solid rgba(201,146,42,0.2);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 14px; color: rgba(200,218,240,0.35); transition: var(--transition);
+  }
+  .social-btn:hover { border-color: var(--gold-400); color: var(--gold-400); background: rgba(201,146,42,0.08); }
+  .footer-col h4 { font-size: 10px; font-weight: 600; letter-spacing: 0.25em; text-transform: uppercase; color: var(--gold-400); margin-bottom: 20px; }
+  .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 10px; padding: 0; }
+  .footer-col a { font-size: 13px; font-weight: 300; color: rgba(200,218,240,0.4); transition: color 0.2s; }
+  .footer-col a:hover { color: var(--gold-300); }
+  .accred {
+    font-size: 9px; font-weight: 600; letter-spacing: 0.15em;
+    text-transform: uppercase; color: rgba(200,218,240,0.2);
+    border: 1px solid rgba(255,255,255,0.07); padding: 4px 10px; border-radius: 6px;
+  }
+
+  /* SCROLL REVEAL */
+  .reveal { opacity: 0; transform: translateY(32px); transition: opacity 0.8s ease, transform 0.8s ease; }
+  .reveal.revealed { opacity: 1; transform: none; }
+  .reveal-delay-1 { transition-delay: 0.1s; }
+  .reveal-delay-2 { transition-delay: 0.2s; }
+  .reveal-delay-3 { transition-delay: 0.3s; }
+  .reveal-delay-4 { transition-delay: 0.4s; }
+
+  /* LIGHT THEME OVERRIDES */
+  [data-theme="light"] .about-main-card-bg { background: linear-gradient(160deg, #c8d8ea 0%, #dce8f4 50%, #b8cce0 100%); }
+  [data-theme="light"] .about-card-footer { background: linear-gradient(to top, rgba(230,240,250,0.98) 0%, transparent 100%); }
+  [data-theme="light"] .about-card-footer h3 { color: var(--navy-900); }
+  [data-theme="light"] .about-card-footer p { color: rgba(10,30,60,0.45); }
+  [data-theme="light"] .course-card-body h3, [data-theme="light"] .testi-text { color: var(--navy-900); }
+  [data-theme="light"] #stats { background: linear-gradient(135deg, #dce8f4 0%, #c8d8ea 100%); }
+  [data-theme="light"] .stat-number { text-shadow: none; }
+  [data-theme="light"] .stat-desc { color: rgba(10,30,60,0.45); }
+  [data-theme="light"] footer { background: #dce8f4; }
+  [data-theme="light"] footer .footer-about { color: rgba(10,30,60,0.45); }
+  [data-theme="light"] footer .footer-col a { color: rgba(10,30,60,0.5); }
+  [data-theme="light"] footer .footer-bottom p { color: rgba(10,30,60,0.3); }
+  [data-theme="light"] .accred { color: rgba(10,30,60,0.3); border-color: rgba(0,0,0,0.1); }
+  [data-theme="light"] .testi-avatar { background: linear-gradient(135deg, #c8d8ea, #dce8f4); }
+  [data-theme="light"] #admissions { background: linear-gradient(135deg, #0c2340 0%, #103060 50%, #0c2340 100%); }
+
+  /* RESPONSIVE */
+  @media (max-width: 1100px) {
+    .courses-grid { grid-template-columns: repeat(2, 1fr) !important; }
+    .footer-grid { grid-template-columns: 1fr 1fr !important; }
+  }
+  @media (max-width: 900px) {
+    .nav-links-desktop, .nav-rtl-btn { display: none !important; }
+    .hamburger { display: flex !important; }
+    .about-grid-inner { grid-template-columns: 1fr !important; }
+    .about-badge { right: 16px; }
+    .why-grid { grid-template-columns: 1fr 1fr !important; }
+    .stats-grid { grid-template-columns: repeat(2, 1fr) !important; }
+    .stats-grid .stat-item:nth-child(2) { border-right: none; }
+    .gallery-grid { grid-template-columns: repeat(2, 1fr) !important; grid-template-rows: repeat(4, 180px) !important; }
+    .gb-1, .gb-4 { grid-column: auto !important; grid-row: auto !important; }
+  }
+  @media (max-width: 640px) {
+    .container { padding: 0 20px !important; }
+    .section { padding: 80px 0 !important; }
+    .why-grid, .courses-grid { grid-template-columns: 1fr !important; }
+    .stats-grid { grid-template-columns: repeat(2, 1fr) !important; }
+    .gallery-grid { grid-template-columns: 1fr 1fr !important; grid-template-rows: repeat(4, 160px) !important; }
+    .admissions-form { flex-direction: column !important; }
+    .admissions-form input { border-bottom: 1px solid rgba(201,146,42,0.15); }
+    .admissions-form button { padding: 14px; border-left: none; border-top: 1px solid rgba(201,146,42,0.2); }
+    .footer-grid { grid-template-columns: 1fr !important; gap: 36px !important; }
+    .footer-bottom-inner { flex-direction: column; align-items: flex-start; }
+    .hero-stats-row { flex-direction: column; gap: 24px; }
+    .hero-stat { border-right: none !important; border-bottom: 1px solid var(--border-subtle); padding-bottom: 24px; padding-right: 0 !important; margin-right: 0 !important; }
+    .hero-stat:last-child { border-bottom: none; padding-bottom: 0; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ═══ NAVBAR ═══ -->
+<nav id="navbar" role="navigation" aria-label="Main navigation">
+  <div class="nav-brand">
+    <div class="nav-crest" aria-hidden="true">E</div>
+    <div class="flex flex-col">
+      <span class="nav-brand-name">UK Elite International</span>
+      <span class="nav-brand-sub">Est. 1987 · London</span>
+    </div>
+  </div>
+
+  <ul class="nav-links-desktop flex items-center gap-1 list-none m-0 p-0" role="list">
+    <li><a href="#about" class="nav-link">About</a></li>
+    <li><a href="#why" class="nav-link">Why Us</a></li>
+    <li><a href="#courses" class="nav-link">Courses</a></li>
+    <li><a href="#achievements" class="nav-link">Achievements</a></li>
+    <li><a href="#gallery" class="nav-link">Campus</a></li>
+    <li><a href="#admissions" class="nav-link">Admissions</a></li>
+  </ul>
+
+  <div class="flex items-center gap-2.5">
+    <button class="theme-btn" id="themeToggle" aria-label="Toggle theme">☀️</button>
+    <button class="rtl-btn nav-rtl-btn" id="rtlToggle" aria-label="Toggle RTL layout">RTL ⇄</button>
+    <a href="#admissions" class="nav-apply">Apply Now</a>
+    <button class="hamburger" id="hamburger" aria-label="Open menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- Mobile Menu -->
+<div class="mobile-menu" id="mobileMenu" role="dialog" aria-label="Mobile navigation">
+  <a href="#about" class="mob-link">About</a>
+  <a href="#why" class="mob-link">Why Choose Us</a>
+  <a href="#courses" class="mob-link">Courses</a>
+  <a href="#content" class="mob-link">Stories</a>
+  <a href="#gallery" class="mob-link">Campus</a>
+  <a href="#admissions" class="mob-link">Admissions</a>
+  <div class="mob-actions">
+    <button class="mob-rtl-btn" id="rtlToggleMobile" aria-label="Toggle RTL layout">RTL ⇄</button>
+    <a href="#admissions" class="mob-apply mob-link">Apply Now →</a>
+  </div>
+</div>
+
+<!-- ═══ HERO ═══ -->
+<section id="hero" class="relative min-h-screen flex items-center overflow-hidden bg-[#04101f]" role="banner">
+
+  <div class="absolute inset-0 z-0" style="background:linear-gradient(160deg,#04101f 0%,#071828 40%,#0c2340 70%,#071828 100%);"></div>
+
+  <div class="absolute inset-0 z-0 opacity-[0.035]"
+       style="background-image:linear-gradient(rgba(201,146,42,1) 1px,transparent 1px),linear-gradient(90deg,rgba(201,146,42,1) 1px,transparent 1px);background-size:72px 72px;animation:gridDrift 25s linear infinite;"
+       aria-hidden="true"></div>
+
+  <div class="absolute rounded-full pointer-events-none" style="width:420px;height:420px;left:-60px;bottom:-60px;background:radial-gradient(circle,rgba(201,146,42,0.07) 0%,transparent 70%);animation:orbFloat 14s ease-in-out infinite;" aria-hidden="true"></div>
+
+  <div class="relative z-10 w-full max-w-[1240px] mx-auto px-8 pt-28 pb-16 flex flex-col lg:flex-row items-center gap-12 lg:gap-8">
+
+    <div class="w-full lg:w-[55%] flex flex-col">
+      <h1 class="hero-title" style="opacity:0;animation:heroFadeUp 0.9s 0.4s ease forwards; font-size: 54px; color: white; line-height: 1.1; margin-bottom: 1.5rem;">
+        Shaping <em style="color: #C9922A; font-style: normal;">World-Class</em><br>
+        <span class="outline-text" style="-webkit-text-stroke: 1px #C9922A; color: transparent; text-transform: uppercase;">Leaders</span> of Tomorrow
+      </h1>
+
+      <p class="mb-11 max-w-[520px]" style="font-size:17px;font-weight:300;line-height:1.8;color:rgba(211, 225, 239, 0.65);opacity:0;animation:heroFadeUp 0.9s 0.6s ease forwards;">
+        A premier British international school where academic rigour meets global perspective. Preparing exceptional students for the world's finest universities since 1987.
+      </p>
+
+      <div class="flex items-center gap-4 flex-wrap" style="opacity:0;animation:heroFadeUp 0.9s 0.8s ease forwards;">
+        <a href="#admissions" style="background:#C9922A; color:#04101f; padding: 14px 28px; border-radius: 4px; font-weight: bold; text-decoration: none;">Begin Your Application →</a>
+        <a href="#about" style="border: 1px solid rgba(201,146,42,0.4); color: white; padding: 14px 28px; border-radius: 4px; text-decoration: none;">▶ Explore the School</a>
+      </div>
+    </div>
+
+    <div class="relative w-full lg:w-[45%] flex justify-center items-center" style="opacity:0;animation:heroFadeUp 0.9s 0.5s ease forwards;">
+      
+      <div class="relative z-10 w-full max-w-[440px] aspect-[4/5] rounded-t-full border-[12px] border-[#0c2340] overflow-hidden shadow-2xl">
+        <div class="absolute inset-0 bg-gradient-to-t from-[#04101f] via-transparent to-transparent opacity-60 z-10"></div>
+        <img src="bg.jpg" 
+             alt="Student Success" 
+             class="w-full h-full object-cover grayscale-[20%] hover:grayscale-0 transition-all duration-700">
+      </div>
+
+      <div class="absolute -z-10 w-[120%] h-[120%] opacity-20 rotate-12">
+        <svg viewBox="0 0 100 100" class="w-full h-full">
+           <circle cx="50" cy="50" r="48" stroke="#C9922A" stroke-width="0.5" fill="none" stroke-dasharray="2 4" />
+        </svg>
+      </div>
+
+    </div></div></section>
+
+<style>
+  @keyframes gridDrift { from { background-position: 0 0; } to { background-position: 72px 72px; } }
+  @keyframes orbFloat { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-20px); } }
+  @keyframes heroFadeUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+  
+  .outline-text {
+    -webkit-text-stroke: 1px #C9922A;
+    color: transparent;
+  }
+</style>
+
+<!-- ═══ ABOUT ═══ -->
+<section id="about" class="section py-[110px]" aria-labelledby="about-title">
+  <div class="container max-w-[1240px] mx-auto px-8">
+    <div class="about-grid-inner" style="display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center;">
+
+      <div class="about-visual relative reveal">
+        <div class="about-main-card">
+          <img src="img1.avif" alt="Insert descriptive alt text here" class="about-main-card-bg object-cover w-full h-full">
+          <div class="about-card-footer">
+            <h3>A Legacy of Excellence</h3>
+            <p>London · Oxford · Cambridge</p>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <div class="reveal">
+          <h2 class="section-title" id="about-title">A Legacy of<br><em>Academic Distinction</em></h2>
+          <p class="section-subtitle">For over three decades, UK Elite International School has stood at the forefront of British education — offering students worldwide an environment where curiosity is nurtured, character is forged, and ambition has no ceiling.</p>
+        </div>
+
+        <style>
+  .about-feature-icon svg {
+    width: 32px;
+    height: 32px;
+    color: #2563eb; /* Change this to your brand's primary color */
+    stroke-width: 1.5;
+  }
+</style>
+
+<div class="flex flex-col gap-4 mt-9">
+  <div class="about-feature reveal reveal-delay-1">
+    <div class="about-feature-icon" aria-hidden="true">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M22 10v6M2 10l10-5 10 5-10 5z"/>
+        <path d="M6 12v5c3 3 9 3 12 0v-5"/>
+      </svg>
+    </div>
+    <div class="about-feature-body">
+      <h4>World-Class Facilities</h4>
+      <p>State-of-the-art campuses across London, Oxford, and Cambridge with cutting-edge laboratories and arts centres.</p>
+    </div>
+  </div>
+
+  <div class="about-feature reveal reveal-delay-2">
+    <div class="about-feature-icon" aria-hidden="true">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="12" r="10"/>
+        <line x1="2" y1="12" x2="22" y2="12"/>
+        <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+      </svg>
+    </div>
+    <div class="about-feature-body">
+      <h4>Global Community</h4>
+      <p>72 nationalities creating an authentic multicultural environment that mirrors the world our graduates enter.</p>
+    </div>
+  </div>
+
+  <div class="about-feature reveal reveal-delay-3">
+    <div class="about-feature-icon" aria-hidden="true">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="8" r="6"/>
+        <path d="M15.477 12.89L17 22l-5-3-5 3 1.523-9.11"/>
+      </svg>
+    </div>
+    <div class="about-feature-body">
+      <h4>Oxbridge Track Record</h4>
+      <p>Industry-leading university placement with dedicated preparation for Oxford, Cambridge, and Ivy League institutions.</p>
+    </div>
+  </div>
+</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ WHY CHOOSE US ═══ -->
+<section id="why" class="py-[110px]" style="background:var(--bg-section-alt);" aria-labelledby="why-title">
+  <div class="max-w-[1240px] mx-auto px-8">
+    <div class="text-center max-w-[600px] mx-auto mb-16 reveal">
+      <h2 class="section-title" id="why-title">The <em>UK Elite</em> Difference</h2>
+      <p class="section-subtitle mx-auto">Six pillars that set us apart and define the extraordinary experience awaiting your child.</p>
+    </div>
+
+    <div class="why-grid" style="display:grid;grid-template-columns:repeat(3,1fr);gap:20px;">
+      <div class="why-card reveal reveal-delay-1">
+        <div class="why-card-icon" aria-hidden="true">
+          <svg width="40" height="40" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M12 2L2 7L12 12L22 7L12 2Z" stroke="#3B82F6" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M2 17L12 22L22 17" stroke="#3B82F6" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M2 12L12 17L22 12" stroke="#3B82F6" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <h3>Academic Rigour</h3>
+        <p>Our master-level educators deliver the full British curriculum — IGCSE, A-Levels, and IB Diploma — with exceptional depth and challenge designed to cultivate genuine intellectual mastery.</p>
+      </div>
+      <div class="why-card reveal reveal-delay-2">
+        <div class="why-card-icon" aria-hidden="true">
+          <svg width="40" height="40" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="12" cy="12" r="10" stroke="#3B82F6" stroke-width="1.5"/>
+            <path d="M2 12H22" stroke="#3B82F6" stroke-width="1.5"/>
+            <path d="M12 2C14.5 4.5 16 8 16 12C16 16 14.5 19.5 12 22C9.5 19.5 8 16 8 12C8 8 9.5 4.5 12 2Z" stroke="#3B82F6" stroke-width="1.5"/>
+          </svg>
+        </div>
+        <h3>International Perspective</h3>
+        <p>With 72 nationalities, students naturally develop cross-cultural fluency essential for leadership in today's interconnected world.</p>
+      </div>
+      <div class="why-card reveal reveal-delay-3">
+        <div class="why-card-icon" aria-hidden="true">
+          <svg width="40" height="40" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M12 2L15 8.5L22 9.5L17 14L18.5 21L12 17.5L5.5 21L7 14L2 9.5L9 8.5L12 2Z" stroke="#3B82F6" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <h3>University Excellence</h3>
+        <p>98% university placement rate with dedicated Oxbridge and US Ivy League coaching. 24 students received Oxbridge offers in 2024 alone.</p>
+      </div>
+      <div class="why-card reveal reveal-delay-1">
+        <div class="why-card-icon" aria-hidden="true">
+          <svg width="40" height="40" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M4 4H20C21.1 4 22 4.9 22 6V18C22 19.1 21.1 20 20 20H4C2.9 20 2 19.1 2 18V6C2 4.9 2.9 4 4 4Z" stroke="#3B82F6" stroke-width="1.5"/>
+            <path d="M22 6L12 13L2 6" stroke="#3B82F6" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M8 10L2 15" stroke="#3B82F6" stroke-width="1.5" stroke-linecap="round"/>
+            <path d="M16 10L22 15" stroke="#3B82F6" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <h3>Holistic Development</h3>
+        <p>150+ co-curricular activities spanning performing arts, competitive sports, community service, and entrepreneurship programmes.</p>
+      </div>
+      <div class="why-card reveal reveal-delay-2">
+        <div class="why-card-icon" aria-hidden="true">
+          <svg width="40" height="40" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M9 12H15" stroke="#3B82F6" stroke-width="1.5" stroke-linecap="round"/>
+            <path d="M12 9V15" stroke="#3B82F6" stroke-width="1.5" stroke-linecap="round"/>
+            <path d="M12 22C17.5228 22 22 17.5228 22 12C22 6.47715 17.5228 2 12 2C6.47715 2 2 6.47715 2 12C2 17.5228 6.47715 22 12 22Z" stroke="#3B82F6" stroke-width="1.5"/>
+            <path d="M12 6V4" stroke="#3B82F6" stroke-width="1.5" stroke-linecap="round"/>
+            <path d="M12 20V18" stroke="#3B82F6" stroke-width="1.5" stroke-linecap="round"/>
+            <path d="M20 12H18" stroke="#3B82F6" stroke-width="1.5" stroke-linecap="round"/>
+            <path d="M6 12H4" stroke="#3B82F6" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <h3>Innovation & Research</h3>
+        <p>Dedicated innovation labs, research partnerships with Russell Group universities, and student-led STEM initiatives fostering original thinking.</p>
+      </div>
+      <div class="why-card reveal reveal-delay-3">
+        <div class="why-card-icon" aria-hidden="true">
+          <svg width="40" height="40" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M12 4C9.8 4 8 5.8 8 8V9C6.9 9 6 9.9 6 11V15C6 16.1 6.9 17 8 17H9C9 18.7 10.3 20 12 20C13.7 20 15 18.7 15 17H16C17.1 17 18 16.1 18 15V11C18 9.9 17.1 9 16 9V8C16 5.8 14.2 4 12 4Z" stroke="#3B82F6" stroke-width="1.5"/>
+            <path d="M10 9V8C10 6.9 10.9 6 12 6C13.1 6 14 6.9 14 8V9" stroke="#3B82F6" stroke-width="1.5"/>
+            <path d="M8 13H16" stroke="#3B82F6" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <h3>Character & Values</h3>
+        <p>A whole-school ethos of integrity, empathy, and civic responsibility — shaping not just scholars, but exceptional human beings.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ COURSES ═══ -->
+<section id="courses" class="py-[110px]" aria-labelledby="courses-title">
+  <div class="max-w-[1240px] mx-auto px-8">
+    <div class="flex items-end justify-between mb-[52px] flex-wrap gap-5 reveal">
+      <div>
+        <h2 class="section-title" id="courses-title">Our <em>Programmes</em></h2>
+      </div>
+      <a href="#admissions" class="btn-secondary" style="white-space:nowrap;">View All Courses →</a>
+    </div>
+
+    <div class="courses-grid" style="display:grid;grid-template-columns:repeat(4,1fr);gap:16px;">
+      <div class="course-card reveal reveal-delay-1">
+        <div class="course-card-image">
+          <img src="img2.jpg" alt="Early Years Foundation" style="width: 100%; height: 200px; object-fit: cover;">
+        </div>
+        <div class="course-card-content" style="padding: 24px;">
+          <span class="course-age-tag" style="display: inline-block; margin-bottom: 12px;">Ages 3–7</span>
+          <h3 style="margin-bottom: 12px;">Early Years Foundation</h3>
+          <p style="margin-bottom: 20px;">A nurturing environment built on curiosity, play, and discovery — where every child's unique potential is first ignited.</p>
+          <a href="#admissions" class="course-link">Explore <span class="card-arrow">→</span></a>
+        </div>
+      </div>
+
+      <div class="course-card reveal reveal-delay-2">
+        <div class="course-card-image">
+          <img src="img3.jpg" alt="Junior School" style="width: 100%; height: 200px; object-fit: cover;">
+        </div>
+        <div class="course-card-content" style="padding: 24px;">
+          <span class="course-age-tag" style="display: inline-block; margin-bottom: 12px;">Ages 7–11</span>
+          <h3 style="margin-bottom: 12px;">Junior School</h3>
+          <p style="margin-bottom: 20px;">Building confident, independent thinkers through structured inquiry, language immersion, and broad co-curricular exploration.</p>
+          <a href="#admissions" class="course-link">Explore <span class="card-arrow">→</span></a>
+        </div>
+      </div>
+
+      <div class="course-card reveal reveal-delay-3">
+        <div class="course-card-image">
+          <img src="img4.png" alt="IGCSE Programme" style="width: 100%; height: 200px; object-fit: cover;">
+        </div>
+        <div class="course-card-content" style="padding: 24px;">
+          <span class="course-age-tag" style="display: inline-block; margin-bottom: 12px;">Ages 11–16</span>
+          <h3 style="margin-bottom: 12px;">IGCSE Programme</h3>
+          <p style="margin-bottom: 20px;">Cambridge-accredited IGCSE courses delivering rigorous academic preparation for A-Levels and the International Baccalaureate.</p>
+          <a href="#admissions" class="course-link">Explore <span class="card-arrow">→</span></a>
+        </div>
+      </div>
+
+      <div class="course-card reveal reveal-delay-4">
+        <div class="course-card-image">
+          <img src="img5.webp" alt="Sixth Form & IB" style="width: 100%; height: 200px; object-fit: cover;">
+        </div>
+        <div class="course-card-content" style="padding: 24px;">
+          <span class="course-age-tag" style="display: inline-block; margin-bottom: 12px;">Ages 16–18</span>
+          <h3 style="margin-bottom: 12px;">Sixth Form & IB</h3>
+          <p style="margin-bottom: 20px;">Advanced study pathways including A-Levels and the full IB Diploma, with dedicated Oxbridge and Ivy League university counselling.</p>
+          <a href="#admissions" class="course-link">Explore <span class="card-arrow">→</span></a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ STATS ═══ -->
+<section id="stats" aria-label="School statistics">
+  <div class="max-w-[1240px] mx-auto px-8 relative z-10">
+    <div class="stats-grid">
+      <div class="stat-item reveal">
+        <span class="stat-number" data-target="98" data-suffix="%">0%</span>
+        <p class="stat-desc">University Placement</p>
+      </div>
+      <div class="stat-item reveal reveal-delay-1">
+        <span class="stat-number" data-target="72" data-suffix="+">0+</span>
+        <p class="stat-desc">Global Nationalities</p>
+      </div>
+      <div class="stat-item reveal reveal-delay-2">
+        <span class="stat-number" data-target="2400" data-suffix="+">0+</span>
+        <p class="stat-desc">Students Enrolled</p>
+      </div>
+      <div class="stat-item reveal reveal-delay-3">
+        <span class="stat-number" data-target="150" data-suffix="+">0+</span>
+        <p class="stat-desc">Co-curricular Activities</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ ACHIEVEMENTS & MILESTONES ═══ -->
+<section id="achievements" class="py-[110px]" aria-labelledby="achievements-title" style="background: var(--bg-section-alt);">
+  <div class="max-w-[1240px] mx-auto px-8">
+    <div class="text-center max-w-[600px] mx-auto mb-[52px] reveal">
+      <h2 class="section-title" id="achievements-title">Notable <em>Achievements</em></h2>
+      <p class="section-subtitle mx-auto">Celebrating decades of academic excellence, student success, and institutional recognition.</p>
+    </div>
+
+    <!-- Featured Achievement Banner -->
+    <div class="featured-achievement reveal" style="background: linear-gradient(135deg, var(--gold-500), var(--gold-400)); border-radius: 24px; padding: 48px; margin-bottom: 48px; text-align: center;">
+      <div style="max-width: 800px; margin: 0 auto;">
+        <h3 style="font-family: var(--font-display); font-size: clamp(24px, 4vw, 36px); font-weight: 700; color: var(--navy-900); margin-bottom: 16px;">Best International School in the UK</h3>
+        <p style="color: var(--navy-800); font-size: 16px; line-height: 1.6; margin-bottom: 0;">Winner of the prestigious Independent School of the Year Award 2024, recognizing outstanding academic achievement, pastoral care, and innovation in education.</p>
+      </div>
+    </div>
+
+    <div class="achievements-grid" style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-bottom: 48px;">
+      <div class="achievement-card reveal reveal-delay-1">
+        <div class="achievement-icon">
+          <svg width="48" height="48" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M12 2L15 8.5L22 9.5L17 14L18.5 21L12 17.5L5.5 21L7 14L2 9.5L9 8.5L12 2Z" stroke="#3B82F6" stroke-width="1.5" fill="none"/>
+          </svg>
+        </div>
+        <div class="achievement-number">98%</div>
+        <h3>University Placement Rate</h3>
+        <p>Consistently placing graduates at Russell Group universities and Ivy League institutions worldwide.</p>
+        <div class="achievement-year">5-Year Average</div>
+      </div>
+
+      <div class="achievement-card reveal reveal-delay-2">
+        <div class="achievement-icon">
+          <svg width="48" height="48" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M12 2L15 8.5L22 9.5L17 14L18.5 21L12 17.5L5.5 21L7 14L2 9.5L9 8.5L12 2Z" stroke="#3B82F6" stroke-width="1.5" fill="none"/>
+          </svg>
+        </div>
+        <div class="achievement-number">124</div>
+        <h3>Oxbridge Offers</h3>
+        <p>Students received offers from Oxford and Cambridge in the last 3 years combined.</p>
+        <div class="achievement-year">2022-2024</div>
+      </div>
+
+      <div class="achievement-card reveal reveal-delay-3">
+        <div class="achievement-icon">
+          <svg width="48" height="48" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M12 2L15 8.5L22 9.5L17 14L18.5 21L12 17.5L5.5 21L7 14L2 9.5L9 8.5L12 2Z" stroke="#3B82F6" stroke-width="1.5" fill="none"/>
+          </svg>
+        </div>
+        <div class="achievement-number">87%</div>
+        <h3>A*/A at A-Level</h3>
+        <p>Percentage of A-Level entries achieving A* or A grades, significantly above national average.</p>
+        <div class="achievement-year">2024 Results</div>
+      </div>
+    </div>
+
+
+
+    <!-- Competition Wins -->
+    <div class="competitions reveal" style="margin-top: 48px;">
+      <h3 style="font-family: var(--font-display); font-size: 22px; font-weight: 600; color: var(--text-primary); text-align: center; margin-bottom: 28px;">National & International Competition Wins</h3>
+      
+      <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px;">
+        <div class="comp-badge" style="background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: 16px; padding: 20px; text-align: center;">
+          <span style="font-size: 28px; display: block; margin-bottom: 12px;">🏅</span>
+          <h4 style="font-size: 14px; font-weight: 600; color: var(--text-primary); margin-bottom: 6px;">UK Maths Olympiad</h4>
+          <p style="font-size: 11px; color: var(--text-muted);">Gold Medalists: 12</p>
+        </div>
+
+        <div class="comp-badge" style="background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: 16px; padding: 20px; text-align: center;">
+          <span style="font-size: 28px; display: block; margin-bottom: 12px;">🔬</span>
+          <h4 style="font-size: 14px; font-weight: 600; color: var(--text-primary); margin-bottom: 6px;">Science Olympiad</h4>
+          <p style="font-size: 11px; color: var(--text-muted);">National Champions 2023, 2024</p>
+        </div>
+
+        <div class="comp-badge" style="background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: 16px; padding: 20px; text-align: center;">
+          <span style="font-size: 28px; display: block; margin-bottom: 12px;">🎭</span>
+          <h4 style="font-size: 14px; font-weight: 600; color: var(--text-primary); margin-bottom: 6px;">Shakespeare Competition</h4>
+          <p style="font-size: 11px; color: var(--text-muted);">Winners: 3 Consecutive Years</p>
+        </div>
+
+        <div class="comp-badge" style="background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: 16px; padding: 20px; text-align: center;">
+          <span style="font-size: 28px; display: block; margin-bottom: 12px;">⚽</span>
+          <h4 style="font-size: 14px; font-weight: 600; color: var(--text-primary); margin-bottom: 6px;">National Schools Cup</h4>
+          <p style="font-size: 11px; color: var(--text-muted);">Champions: Boys U15, Girls U18</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+/* Achievements Section Styling */
+.achievement-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: 20px;
+  padding: 40px 24px;
+  text-align: center;
+  transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  overflow: hidden;
+}
+
+.achievement-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, var(--gold-500), var(--gold-400));
+  transform: scaleX(0);
+  transition: transform 0.4s;
+  transform-origin: left;
+}
+
+.achievement-card:hover {
+  transform: translateY(-8px);
+  border-color: var(--border-color);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+}
+
+.achievement-card:hover::before {
+  transform: scaleX(1);
+}
+
+.achievement-icon {
+  width: 80px;
+  height: 80px;
+  margin: 0 auto 20px;
+  background: rgba(59, 130, 246, 0.1);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s;
+}
+
+.achievement-card:hover .achievement-icon {
+  background: rgba(59, 130, 246, 0.2);
+  transform: scale(1.05);
+}
+
+.achievement-number {
+
+  font-size: 48px;
+  font-weight: 700;
+  color: var(--gold-400);
+  line-height: 1;
+  margin-bottom: 12px;
+}
+
+.achievement-card h3 {
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: 12px;
+}
+
+.achievement-card p {
+  font-size: 13px;
+  color: var(--text-secondary);
+  line-height: 1.6;
+  margin-bottom: 16px;
+}
+
+.achievement-year {
+  font-size: 11px;
+  color: var(--text-muted);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  padding-top: 12px;
+  border-top: 1px solid var(--border-subtle);
+  display: inline-block;
+}
+
+.student-achievement {
+  transition: all 0.3s;
+  padding: 16px;
+  border-radius: 16px;
+}
+
+.student-achievement:hover {
+  background: var(--bg-section-alt);
+  transform: translateX(8px);
+}
+
+.comp-badge {
+  transition: all 0.3s;
+}
+
+.comp-badge:hover {
+  transform: translateY(-4px);
+  border-color: var(--gold-400) !important;
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+  .achievements-grid {
+    grid-template-columns: repeat(2, 1fr) !important;
+    gap: 20px;
+  }
+  
+  .student-achievements > div {
+    grid-template-columns: 1fr !important;
+  }
+  
+  .competitions > div {
+    grid-template-columns: repeat(2, 1fr) !important;
+  }
+}
+
+@media (max-width: 640px) {
+  .achievements-grid {
+    grid-template-columns: 1fr !important;
+  }
+  
+  .competitions > div {
+    grid-template-columns: 1fr !important;
+  }
+  
+  .featured-achievement {
+    padding: 32px 24px !important;
+  }
+}
+</style>
+
+<style>
+/* Partner Cards Styling */
+.partner-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: 20px;
+  padding: 32px 24px;
+  text-align: center;
+  transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+  cursor: default;
+}
+
+.partner-card:hover {
+  transform: translateY(-6px);
+  border-color: var(--border-color);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+}
+
+.partner-icon {
+  width: 80px;
+  height: 80px;
+  margin: 0 auto 20px;
+  background: rgba(59, 130, 246, 0.1);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s;
+}
+
+.partner-card:hover .partner-icon {
+  background: rgba(59, 130, 246, 0.2);
+  transform: scale(1.05);
+}
+
+.partner-card h3 {
+  font-family: var(--font-display);
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: 12px;
+}
+
+.partner-card p {
+  font-size: 13px;
+  color: var(--text-secondary);
+  line-height: 1.6;
+}
+
+/* University Badge Hover Effect */
+.uni-badge {
+  transition: all 0.3s;
+  cursor: default;
+}
+
+.uni-badge:hover {
+  transform: translateY(-4px);
+}
+
+.uni-badge:hover div {
+  background: linear-gradient(135deg, var(--gold-500), var(--gold-400)) !important;
+  box-shadow: 0 8px 20px rgba(201, 146, 42, 0.3);
+}
+
+.uni-badge:hover div span {
+  color: var(--navy-900) !important;
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+  .partners-grid {
+    grid-template-columns: repeat(2, 1fr) !important;
+    gap: 20px;
+  }
+}
+
+@media (max-width: 640px) {
+  .partners-grid {
+    grid-template-columns: 1fr !important;
+  }
+  
+  .university-logos {
+    gap: 24px !important;
+  }
+  
+  .uni-badge div {
+    width: 60px !important;
+    height: 60px !important;
+  }
+  
+  .uni-badge span {
+    font-size: 10px !important;
+  }
+}
+</style>
+
+<!-- ═══ GALLERY ═══ -->
+<section id="gallery" class="py-[110px]" aria-labelledby="gallery-title">
+  <div class="max-w-[1240px] mx-auto px-8">
+    <div class="text-center max-w-[560px] mx-auto mb-[52px] reveal">
+      <h2 class="section-title" id="gallery-title">Life at <em>UK Elite</em></h2>
+      <p class="section-subtitle mx-auto">A vibrant, inspiring campus environment where every day brings new opportunities to learn, create, and connect.</p>
+    </div>
+
+    <div class="gallery-grid reveal">
+      <div class="gallery-item gb-1" tabindex="0" role="button" aria-label="Library and learning spaces">
+        <img src="img6.jpeg" alt="Library and learning spaces" style="width: 100%; height: 100%; object-fit: cover;">
+        
+      </div>
+      <div class="gallery-item gb-2" tabindex="0" role="button" aria-label="Science laboratories">
+        <img src="img7.jpg" alt="Science laboratories" style="width: 100%; height: 100%; object-fit: cover;">
+        
+      </div>
+      <div class="gallery-item gb-3" tabindex="0" role="button" aria-label="Sports facilities">
+        <img src="img9.jpg" alt="Sports facilities" style="width: 100%; height: 100%; object-fit: cover;">
+        
+      </div>
+      <div class="gallery-item gb-4" tabindex="0" role="button" aria-label="Arts and performance centre">
+        <img src="img8.avif" alt="Arts and performance centre" style="width: 100%; height: 100%; object-fit: cover;">
+       
+      </div>
+      <div class="gallery-item gb-5" tabindex="0" role="button" aria-label="Music and creative studios">
+        <img src="img11.jpg" alt="Music and creative studios" style="width: 100%; height: 100%; object-fit: cover;">
+       
+      </div>
+      <div class="gallery-item gb-6" tabindex="0" role="button" aria-label="Innovation and technology lab">
+        <img src="img10.jpeg" alt="Innovation and technology lab" style="width: 100%; height: 100%; object-fit: cover;">
+        
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ ADMISSIONS CTA ═══ -->
+<section id="admissions" class="py-[110px]" aria-labelledby="admissions-title">
+  <div class="max-w-[1240px] mx-auto px-8">
+    <div class="text-center max-w-[680px] mx-auto relative z-10 reveal">
+      <h2 class="section-title" style="color:#fff;" id="admissions-title">Begin the Journey to<br><em>UK Elite</em></h2>
+      <p style="color:rgba(200,220,240,0.6);margin-bottom:8px;font-size:15px;font-weight:300;">
+        Applications for September 2025 entry are now open. Join a community of exceptional students from across the world.
+      </p>
+
+      <form class="admissions-form" onsubmit="handleFormSubmit(event)" aria-label="Quick admissions enquiry">
+        <input type="email" placeholder="Enter your email to request a prospectus…" aria-label="Email address" required />
+        <button type="submit">Request Prospectus →</button>
+      </form>
+
+      <div class="flex justify-center gap-7 mt-7 flex-wrap" role="list">
+        <span class="adm-bullet" role="listitem">No Application Fee</span>
+        <span class="adm-bullet" role="listitem">Scholarships Available</span>
+        <span class="adm-bullet" role="listitem">Virtual Campus Tours</span>
+        <span class="adm-bullet" role="listitem">Boarding & Day School</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ FOOTER ═══ -->
+<footer role="contentinfo">
+  <div class="max-w-[1240px] mx-auto px-8">
+    <div class="footer-grid mb-[60px]" style="display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:56px;">
+      <div>
+        <div class="nav-brand mb-[18px]">
+          <div class="nav-crest" aria-hidden="true">E</div>
+          <div class="flex flex-col">
+            <span class="nav-brand-name" style="color: var(--text-primary);">UK Elite International</span>
+            <span class="nav-brand-sub">Est. 1987 · London</span>
+          </div>
+        </div>
+        <p class="footer-about" style="color: var(--text-secondary);">A world-class British independent school nurturing the next generation of global thinkers, leaders, and innovators since 1987.</p>
+        <div class="flex gap-2.5" role="list" aria-label="Social media links">
+          <a href="#" class="social-btn" role="listitem" aria-label="Facebook" style="color: var(--text-secondary);">f</a>
+          <a href="#" class="social-btn" role="listitem" aria-label="LinkedIn" style="color: var(--text-secondary);">in</a>
+          <a href="#" class="social-btn" role="listitem" aria-label="Twitter" style="color: var(--text-secondary);">tw</a>
+          <a href="#" class="social-btn" role="listitem" aria-label="YouTube" style="color: var(--text-secondary);">▶</a>
+          <a href="#" class="social-btn" role="listitem" aria-label="Instagram" style="color: var(--text-secondary);">◎</a>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h4 style="color: var(--gold-400);">School</h4>
+        <ul>
+          <li><a href="#about" style="color: var(--text-secondary);">About Us</a></li>
+          <li><a href="#" style="color: var(--text-secondary);">Our History</a></li>
+          <li><a href="#" style="color: var(--text-secondary);">Leadership</a></li>
+          <li><a href="#" style="color: var(--text-secondary);">Faculty</a></li>
+          <li><a href="#" style="color: var(--text-secondary);">Governance</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4 style="color: var(--gold-400);">Academics</h4>
+        <ul>
+          <li><a href="#courses" style="color: var(--text-secondary);">Early Years</a></li>
+          <li><a href="#courses" style="color: var(--text-secondary);">Junior School</a></li>
+          <li><a href="#courses" style="color: var(--text-secondary);">IGCSE</a></li>
+          <li><a href="#courses" style="color: var(--text-secondary);">Sixth Form</a></li>
+          <li><a href="#" style="color: var(--text-secondary);">Co-curricular</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4 style="color: var(--gold-400);">Information</h4>
+        <ul>
+          <li><a href="#admissions" style="color: var(--text-secondary);">Admissions</a></li>
+          <li><a href="#" style="color: var(--text-secondary);">Fees & Finance</a></li>
+          <li><a href="#" style="color: var(--text-secondary);">Scholarships</a></li>
+          <li><a href="#" style="color: var(--text-secondary);">Boarding</a></li>
+          <li><a href="#" style="color: var(--text-secondary);">Contact Us</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom-inner flex items-center justify-between flex-wrap gap-3.5" style="border-top:1px solid var(--border-subtle);padding-top:28px;">
+      <p style="font-size:12px;color: var(--text-muted);">© 2026 UK Elite International School. All rights reserved. Registered in England & Wales No. 2381740.</p>
+      <div class="flex gap-2.5 flex-wrap" role="list" aria-label="Accreditations">
+        <span class="accred" role="listitem" style="color: var(--text-muted); border-color: var(--border-subtle);">ISC</span>
+        <span class="accred" role="listitem" style="color: var(--text-muted); border-color: var(--border-subtle);">IBO</span>
+        <span class="accred" role="listitem" style="color: var(--text-muted); border-color: var(--border-subtle);">Cambridge</span>
+        <span class="accred" role="listitem" style="color: var(--text-muted); border-color: var(--border-subtle);">BSA</span>
+        <span class="accred" role="listitem" style="color: var(--text-muted); border-color: var(--border-subtle);">ISI</span>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- ═══ JAVASCRIPT ═══ -->
+<script>
+/* ── Navbar scroll ── */
+const navbar = document.getElementById('navbar');
+window.addEventListener('scroll', () => {
+  navbar.classList.toggle('scrolled', window.scrollY > 60);
+}, { passive: true });
+
+/* ── Active nav link ── */
+const sections = document.querySelectorAll('section[id]');
+const navLinks = document.querySelectorAll('.nav-link');
+const sectionObserver = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      navLinks.forEach(l => l.classList.toggle('active', l.getAttribute('href') === '#' + e.target.id));
+    }
+  });
+}, { threshold: 0.4 });
+sections.forEach(s => sectionObserver.observe(s));
+
+/* ── Theme toggle ── */
+const themeBtn = document.getElementById('themeToggle');
+const html = document.documentElement;
+let isDark = false;
+themeBtn.addEventListener('click', () => {
+  isDark = !isDark;
+  html.setAttribute('data-theme', isDark ? 'dark' : 'light');
+  themeBtn.textContent = isDark ? '🌙' : '☀️';
+  themeBtn.setAttribute('aria-label', isDark ? 'Switch to light mode' : 'Switch to dark mode');
+});
+
+/* ── RTL toggle ── */
+const rtlBtn = document.getElementById('rtlToggle');
+const rtlBtnMobile = document.getElementById('rtlToggleMobile');
+let isRTL = false;
+function toggleRTL() {
+  isRTL = !isRTL;
+  html.setAttribute('dir', isRTL ? 'rtl' : 'ltr');
+  html.setAttribute('lang', isRTL ? 'ar' : 'en');
+  const label = isRTL ? 'LTR ⇄' : 'RTL ⇄';
+  rtlBtn.textContent = label;
+  rtlBtnMobile.textContent = label;
+}
+rtlBtn.addEventListener('click', toggleRTL);
+rtlBtnMobile.addEventListener('click', toggleRTL);
+
+/* ── Mobile menu ── */
+const hamburger = document.getElementById('hamburger');
+const mobileMenu = document.getElementById('mobileMenu');
+hamburger.addEventListener('click', () => {
+  const open = mobileMenu.classList.toggle('open');
+  hamburger.classList.toggle('open', open);
+  hamburger.setAttribute('aria-expanded', open);
+});
+document.querySelectorAll('.mob-link').forEach(l => {
+  l.addEventListener('click', () => {
+    mobileMenu.classList.remove('open');
+    hamburger.classList.remove('open');
+    hamburger.setAttribute('aria-expanded', false);
+  });
+});
+
+/* ── Scroll reveal ── */
+const revealEls = document.querySelectorAll('.reveal');
+const revealObserver = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('revealed'); });
+}, { threshold: 0.12 });
+revealEls.forEach(el => revealObserver.observe(el));
+
+/* ── Animated stats counter ── */
+const statsItems = document.querySelectorAll('.stat-item');
+function animateCounter(el, target, suffix) {
+  let start = 0;
+  const duration = 2000;
+  const step = (timestamp) => {
+    if (!start) start = timestamp;
+    const progress = Math.min((timestamp - start) / duration, 1);
+    const ease = 1 - Math.pow(1 - progress, 3);
+    el.textContent = Math.floor(ease * target).toLocaleString() + suffix;
+    if (progress < 1) requestAnimationFrame(step);
+    else el.textContent = target.toLocaleString() + suffix;
+  };
+  requestAnimationFrame(step);
+}
+const statsObserver = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.classList.add('in-view');
+      const numEl = e.target.querySelector('.stat-number');
+      if (numEl && !numEl.dataset.animated) {
+        numEl.dataset.animated = '1';
+        animateCounter(numEl, parseInt(numEl.dataset.target), numEl.dataset.suffix || '');
+      }
+    }
+  });
+}, { threshold: 0.5 });
+statsItems.forEach(s => statsObserver.observe(s));
+
+/* ═══════════════════════════════════════════
+   TESTIMONIALS SLIDER — FULLY REBUILT
+   Bugs fixed:
+   1. Card widths are set in JS after layout (no CSS min-width conflict)
+   2. getCardWidth() accounts for actual rendered width + gap
+   3. maxIdx correctly calculated to prevent over-scrolling
+   4. Auto-advance loops correctly back to 0
+   5. Dots count matches actual slides, not cards.length - testiPerView + 1
+   6. Resize handler resets index to 0 and rebuilds dots + card widths
+   7. All edge cases (single card, perView >= total) handled
+═══════════════════════════════════════════ */
+(function() {
+  const track = document.getElementById('testiTrack');
+  const cards = Array.from(track.querySelectorAll('.testi-card'));
+  const dotsWrap = document.getElementById('testiDots');
+  const prevBtn = document.getElementById('testiPrev');
+  const nextBtn = document.getElementById('testiNext');
+  const CARD_GAP = 24;
+
+  let testiIndex = 0;
+  let testiPerView = 1;
+  let autoTimer = null;
+
+  function getPerView() {
+    const w = window.innerWidth;
+    if (w < 640) return 1;
+    if (w < 900) return 2;
+    return 3;
+  }
+
+  function setCardWidths() {
+    const sliderWidth = track.parentElement.offsetWidth;
+    const perView = testiPerView;
+    const totalGap = CARD_GAP * (perView - 1);
+    const cardW = (sliderWidth - totalGap) / perView;
+    cards.forEach(c => {
+      c.style.width = cardW + 'px';
+      c.style.minWidth = cardW + 'px';
+      c.style.maxWidth = cardW + 'px';
+    });
+  }
+
+  function getCardStep() {
+    // Width of one card + one gap
+    if (!cards.length) return 0;
+    return cards[0].offsetWidth + CARD_GAP;
+  }
+
+  function maxIndex() {
+    return Math.max(0, cards.length - testiPerView);
+  }
+
+  function buildDots() {
+    dotsWrap.innerHTML = '';
+    const total = maxIndex() + 1; // number of unique slide positions
+    for (let i = 0; i < total; i++) {
+      const d = document.createElement('button');
+      d.className = 'testi-dot' + (i === testiIndex ? ' active' : '');
+      d.setAttribute('role', 'tab');
+      d.setAttribute('aria-label', 'Testimonial ' + (i + 1));
+      d.setAttribute('aria-selected', String(i === testiIndex));
+      d.addEventListener('click', () => goTo(i));
+      dotsWrap.appendChild(d);
+    }
+  }
+
+  function updateDots() {
+    document.querySelectorAll('.testi-dot').forEach((d, i) => {
+      d.classList.toggle('active', i === testiIndex);
+      d.setAttribute('aria-selected', String(i === testiIndex));
+    });
+  }
+
+  function goTo(idx) {
+    const max = maxIndex();
+    testiIndex = Math.max(0, Math.min(idx, max));
+    track.style.transform = 'translateX(-' + (testiIndex * getCardStep()) + 'px)';
+    updateDots();
+  }
+
+  function next() {
+    goTo(testiIndex >= maxIndex() ? 0 : testiIndex + 1);
+  }
+
+  function prev() {
+    goTo(testiIndex <= 0 ? maxIndex() : testiIndex - 1);
+  }
+
+  function startAuto() {
+    stopAuto();
+    autoTimer = setInterval(next, 5500);
+  }
+
+  function stopAuto() {
+    if (autoTimer) { clearInterval(autoTimer); autoTimer = null; }
+  }
+
+  function init() {
+    testiPerView = getPerView();
+    setCardWidths();
+    // Reset index if out of range after resize
+    if (testiIndex > maxIndex()) testiIndex = 0;
+    buildDots();
+    goTo(testiIndex);
+  }
+
+  // Controls
+  prevBtn.addEventListener('click', () => { stopAuto(); prev(); startAuto(); });
+  nextBtn.addEventListener('click', () => { stopAuto(); next(); startAuto(); });
+
+  // Pause on hover
+  track.addEventListener('mouseenter', stopAuto);
+  track.addEventListener('mouseleave', startAuto);
+
+  // Touch swipe
+  let touchStartX = 0;
+  track.addEventListener('touchstart', e => { touchStartX = e.touches[0].clientX; stopAuto(); }, { passive: true });
+  track.addEventListener('touchend', e => {
+    const diff = touchStartX - e.changedTouches[0].clientX;
+    if (Math.abs(diff) > 50) { diff > 0 ? next() : prev(); }
+    startAuto();
+  }, { passive: true });
+
+  // Resize — debounced
+  let resizeTimer;
+  window.addEventListener('resize', () => {
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(() => {
+      testiPerView = getPerView();
+      testiIndex = 0;
+      setCardWidths();
+      buildDots();
+      goTo(0);
+    }, 150);
+  });
+
+  // Initial render — wait for fonts/layout to settle
+  window.addEventListener('load', () => { init(); startAuto(); });
+  // Fallback if load already fired
+  if (document.readyState === 'complete') { init(); startAuto(); }
+})();
+
+/* ── Form ── */
+function handleFormSubmit(e) {
+  e.preventDefault();
+  const input = e.target.querySelector('input');
+  const btn = e.target.querySelector('button');
+  btn.textContent = '✓ Sent! Check your email';
+  btn.style.background = 'linear-gradient(135deg, #2a7a4a, #3a9a5c)';
+  btn.style.color = '#fff';
+  input.value = '';
+  setTimeout(() => {
+    btn.textContent = 'Request Prospectus →';
+    btn.style.background = '';
+    btn.style.color = '';
+  }, 4000);
+}
+
+/* ── Keyboard nav for gallery ── */
+document.querySelectorAll('.gallery-item').forEach(item => {
+  item.addEventListener('keypress', e => {
+    if (e.key === 'Enter' || e.key === ' ') item.click();
+  });
+});
+</script>
+</body>
+</html>
